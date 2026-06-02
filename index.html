@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical Use of the Event Loop</title>
+
+</head>
+
+    <body>
+
+        <h1>Prime Numbers</h1>
+        
+<!-- Part 1: Stack Overflow -->
+
+        <script>
+
+            let counter = 0;
+
+            function stackOverflow() {
+
+                counter++;
+                stackOverflow();
+                
+            };
+
+            try {
+                
+                stackOverflow();
+
+            } catch (error) {
+
+                console.error(error.message);
+                console.log(counter);
+                
+            };
+
+        </script>
+        
+<!-- Part 3: Deferred Execution -->
+
+        <div id="output"></div>
+
+        <script>
+
+            const output = document.getElementById("output");
+
+            function isPrime(num) {
+
+                if (num < 2) return false;
+
+                for (let i = 2; i <= Math.sqrt(num); i++) {
+
+                    if (num % i === 0) return false;
+
+                };
+
+                return true;
+            };
+
+
+
+            function displayPrimes(n) {
+
+                let current = 2;
+
+                function next() {
+
+                    if (current > n) {
+
+                        alert("Calculation is finished!");
+                        return;
+
+                    };
+
+                    if (isPrime(current)) {
+
+                        output.textContent += current + ", ";
+
+                    }
+
+                    current++;
+
+                    setTimeout(next, 0);
+
+                };
+
+                next();
+
+            };
+
+            displayPrimes(10000);
+
+        </script>
+        
+    </body>
+
+</html>
